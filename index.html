@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Point Detection Bypass Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        .warning-box strong {
+            color: #856404;
+        }
+
+        .remark-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-style: italic;
+        }
+
+        .remark-box strong {
+            color: #2980b9;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: #34495e;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header.critical {
+            background: #c0392b;
+        }
+
+        .section-header.photo {
+            background: #2980b9;
+        }
+
+        .section-header.procedure {
+            background: #8e44ad;
+        }
+
+        .section-header.voltage {
+            background: #d35400;
+        }
+
+        .section-content {
+            padding: 15px 20px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .checkbox-item:last-child {
+            border-bottom: none;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 15px;
+            color: #2c3e50;
+        }
+
+        .checkbox-item input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            color: #95a5a6;
+        }
+
+        .sub-item {
+            margin-left: 32px;
+            padding: 5px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .progress-bar {
+            background: #ecf0f1;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .timestamp {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge-required {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .voltage-reading {
+            background: #fff3cd;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #856404;
+            margin: 0 5px;
+        }
+
+        .fault-text {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .progress-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Point Detection Bypass Procedure</h1>
+        <p class="subtitle">Safety-Critical Maintenance Checklist</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill">0%</div>
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠️ CRITICAL WARNING:</strong> DO NOT PROCEED with bypass without HOD (Head of Department) Approval. This is a safety-critical procedure.
+        </div>
+
+        <!-- Section 1: Signal FS - Voltage Checks -->
+        <div class="section">
+            <div class="section-header voltage">
+                <span>⚡</span>
+                <span>SIGNAL FS - VOLTAGE VERIFICATION</span>
+            </div>
+            <div class="section-content">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item7" onchange="updateProgress()">
+                    <label for="item7">
+                        Check Outgoing Voltage <span class="voltage-reading">110Vac</span>
+                        <div class="sub-item">If not present, check for blown fuse</div>
+                    </label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item8" onchange="updateProgress()">
+                    <label for="item8">
+                        Check Incoming Voltage <span class="voltage-reading">110Vac</span>
+                        <div class="sub-item">If not present, proceed to isolate incoming link</div>
+                    </label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item9" onchange="updateProgress()">
+                    <label for="item9">
+                        <strong>Insulate Incoming link</strong> and check voltage (Right side terminal)
+                        <div class="sub-item"><strong>(i)</strong> If voltage not present: <span class="fault-text">Trackside fault. Proceed to Bypass Section.</span></div>
+                        <div class="sub-item"><strong>(ii)</strong> If voltage present: Check or replace SER QXR1</div>
+                    </label>
+                </div>
+                <div class="remark-box">
+                    <strong>📝 REMARK:</strong> Proceed to ByPass Requirements if Trackside failure is found.
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Photo Documentation -->
+        <div class="section">
+            <div class="section-header photo">
+                <span>📸</span>
+                <span>SEND PHOTO EMM WHILE APPROVAL</span>
+            </div>
+            <div class="section-content">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item4" onchange="updateProgress()">
+                    <label for="item4">Photo BOW (Book Of Wiring) sent EMM</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item5" onchange="updateProgress()">
+                    <label for="item5">Photo Jumper cable, Test Pen, Fuse & Insulation tool sent EMM</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item6" onchange="updateProgress()">
+                    <label for="item6">Photo CTF rack sent EMM</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Pre-Bypass Requirements -->
+        <div class="section">
+            <div class="section-header critical">
+                <span>🚨</span>
+                <span>PRE-BYPASS REQUIREMENTS</span>
+            </div>
+            <div class="section-content">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item1" onchange="updateProgress()">
+                    <label for="item1">
+                        <strong>Confirmation before Bypass</strong>
+                        <span class="badge badge-required">REQUIRED</span>
+                    </label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item2" onchange="updateProgress()">
+                    <label for="item2">
+                        <strong>HOD Approval for Bypass</strong> obtained
+                        <span class="badge badge-required">REQUIRED</span>
+                    </label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item3" onchange="updateProgress()">
+                    <label for="item3">
+                        <strong>Scotch and Clamp applied</strong>
+                        <span class="badge badge-required">REQUIRED</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Point Bypass Procedure Steps -->
+        <div class="section">
+            <div class="section-header procedure">
+                <span>🔧</span>
+                <span>POINT BYPASS PROCEDURE</span>
+            </div>
+            <div class="section-content">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item10" onchange="updateProgress()">
+                    <label for="item10"><strong>Step 1:</strong> Insulate link outgoing voltage</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item11" onchange="updateProgress()">
+                    <label for="item11">
+                        <strong>Step 2:</strong> Remove Out & In going cable of point detection refer BOW
+                        <div class="sub-item">☐ NOR (Normal) position</div>
+                        <div class="sub-item">☐ REV (Reverse) position</div>
+                    </label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item12" onchange="updateProgress()">
+                    <label for="item12">
+                        <strong>Step 3:</strong> Jumper cable Outgoing to Incoming link refer BOW
+                        <div class="sub-item">☐ NOR (Normal) position</div>
+                        <div class="sub-item">☐ REV (Reverse) position</div>
+                    </label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="item13" onchange="updateProgress()">
+                    <label for="item13"><strong>Step 4:</strong> Normalize Outgoing & Incoming link</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="timestamp">
+            <p>Generated: <span id="timestamp"></span></p>
+            <p>⚠️ Always follow your organization's specific safety management system</p>
+        </div>
+    </div>
+
+    <script>
+        // Set timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+
+        // Update progress bar
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked');
+            const percentage = Math.round((checked.length / checkboxes.length) * 100);
+            
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = percentage + '%';
+            progressFill.textContent = percentage + '%';
+            
+            // Change color based on progress
+            if (percentage < 30) {
+                progressFill.style.background = 'linear-gradient(90deg, #e74c3c, #c0392b)';
+            } else if (percentage < 70) {
+                progressFill.style.background = 'linear-gradient(90deg, #f39c12, #e67e22)';
+            } else {
+                progressFill.style.background = 'linear-gradient(90deg, #27ae60, #2ecc71)';
+            }
+        }
+
+        // Save state to localStorage
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+            });
+            
+            // Load saved state
+            const saved = localStorage.getItem(checkbox.id);
+            if (saved === 'true') {
+                checkbox.checked = true;
+            }
+        });
+
+        // Initial progress update
+        updateProgress();
+    </script>
+</body>
+</html>
